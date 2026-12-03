@@ -10,7 +10,7 @@
   --bg:#fff;--bg2:#f7f6f3;--bg3:#f0efe9;
   --text:#1a1a18;--text2:#6b6a65;--text3:#9c9a92;
   --border:rgba(0,0,0,0.12);--border2:rgba(0,0,0,0.22);
-  --green:#1D9E75;--red:#A32D2D;--blue:#185FA5;
+  --green:#1D9E75;--red:#e4320c;--brand:#482617;--orange:#ff6e00;--orange-bg:#fff0e3;--orange-t:#8a3b00;
   --amber-bg:#FAEEDA;--amber-bd:#EF9F27;--amber-t:#633806;
   --coral-bg:#FAECE7;--coral-t:#993C1D;
   --r:8px;--rl:12px;
@@ -21,21 +21,20 @@ html,body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-se
 .page{position:relative;z-index:1;max-width:680px;margin:0 auto;padding:0 16px 60px;}
 .center{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;}
 /* 인증 */
-.auth-logo{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--text3);margin-bottom:28px;text-transform:uppercase;}
 .auth-card{background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border:.5px solid var(--border);border-radius:var(--rl);padding:28px 24px;width:100%;max-width:360px;}
-.auth-title{font-size:16px;font-weight:600;margin-bottom:6px;}
+.auth-title{font-size:20px;font-weight:700;color:var(--brand);margin-bottom:6px;}
 .auth-sub{font-size:13px;color:var(--text2);margin-bottom:20px;line-height:1.6;}
 .field-lbl{font-size:11px;color:var(--text2);margin-bottom:5px;}
 .field-inp{width:100%;font-size:14px;font-family:inherit;border:.5px solid var(--border2);border-radius:var(--r);padding:9px 12px;background:var(--bg2);color:var(--text);margin-bottom:6px;}
-.field-inp:focus{outline:none;background:var(--bg);}
-.auth-btn{width:100%;background:var(--text);color:var(--bg);border:none;border-radius:var(--r);padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px;}
+.field-inp:focus{outline:none;background:var(--bg);border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,110,0,.18);}
+.auth-btn{width:100%;background:var(--brand);color:var(--bg);border:none;border-radius:var(--r);padding:11px;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;margin-top:8px;}
 .auth-btn:hover{opacity:.85;}
 .auth-btn:disabled{opacity:.38;cursor:not-allowed;}
-.auth-err{font-size:12px;color:var(--red);min-height:18px;}
+.auth-err{font-size:13px;font-weight:600;color:var(--red);min-height:20px;}
 .auth-note{font-size:11px;color:var(--text3);margin-top:14px;padding-top:12px;border-top:.5px solid var(--border);line-height:1.65;}
 /* 앱 헤더 */
 .app-header{display:flex;justify-content:space-between;align-items:flex-start;padding:20px 0 12px;}
-.app-title{font-size:18px;font-weight:700;}
+.app-title{font-size:20px;font-weight:700;color:var(--brand);}
 .app-sub{font-size:12px;color:var(--text2);margin-top:3px;}
 .hdr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;}
 /* 날씨 스트립 */
@@ -44,9 +43,9 @@ html,body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-se
 .wx-temp{font-size:14px;font-weight:700;}
 .wx-date{font-size:10px;color:var(--text2);}
 /* 버튼들 */
-.btn-action{background:none;border:.5px solid var(--border);border-radius:6px;padding:4px 10px;font-size:12px;color:var(--text2);cursor:pointer;font-family:inherit;backdrop-filter:blur(4px);background:rgba(255,255,255,.6);}
+.btn-action{background:none;border:.5px solid var(--border);border-radius:6px;padding:6px 12px;font-size:13px;color:var(--text2);cursor:pointer;font-family:inherit;backdrop-filter:blur(4px);background:rgba(255,255,255,.6);}
 .btn-action:hover{background:rgba(255,255,255,.9);}
-.btn-save{background:var(--blue);color:var(--bg);border:none;border-radius:6px;padding:5px 14px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
+.btn-save{background:var(--brand);color:#fff;border:none;border-radius:6px;padding:6px 18px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
 .btn-save:hover{opacity:.85;}
 .btn-save:disabled{opacity:.38;cursor:not-allowed;}
 /* 주차 바 */
@@ -55,18 +54,18 @@ html,body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-se
 .week-bar select{flex:1;font-size:13px;font-family:inherit;background:none;border:none;color:var(--text);cursor:pointer;outline:none;}
 .wbadge{font-size:11px;border-radius:4px;padding:2px 8px;font-weight:600;flex-shrink:0;}
 .wbadge.now{background:#EAF3DE;color:#3B6D11;}
-.wbadge.next{background:#E6F1FB;color:#185FA5;}
+.wbadge.next{background:var(--orange-bg);color:var(--orange-t);}
 .wbadge.past{background:var(--bg2);color:var(--text2);}
-.btn-nw{font-size:12px;background:var(--blue);color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-family:inherit;font-weight:600;flex-shrink:0;white-space:nowrap;}
-.nw-hint{font-size:11px;color:var(--blue);margin-top:6px;padding-top:6px;border-top:.5px solid var(--border);}
+.btn-nw{font-size:12px;background:var(--brand);color:#fff;border:none;border-radius:6px;padding:5px 12px;cursor:pointer;font-family:inherit;font-weight:600;flex-shrink:0;white-space:nowrap;}
+.nw-hint{font-size:12px;color:var(--orange-t);margin-top:6px;padding-top:6px;border-top:.5px solid var(--border);}
 /* 배너 */
 .banner{border-radius:var(--r);padding:10px 14px;font-size:12px;margin-bottom:12px;}
 .banner.ro{background:var(--amber-bg);border:.5px solid var(--amber-bd);color:var(--amber-t);}
-.banner.nw{background:#E6F1FB;border:.5px solid var(--blue);color:var(--blue);}
+.banner.nw{background:var(--orange-bg);border:.5px solid var(--orange);color:var(--orange-t);}
 /* 탭 */
 .tabs{display:flex;border-bottom:.5px solid var(--border);margin-bottom:20px;}
 .tab{background:none;border:none;border-bottom:2px solid transparent;padding:8px 16px;font-size:14px;color:var(--text2);cursor:pointer;font-family:inherit;margin-bottom:-1px;}
-.tab.on{color:var(--text);font-weight:600;border-bottom-color:var(--text);}
+.tab.on{color:var(--brand);font-weight:700;border-bottom-color:var(--orange);}
 /* 카드 */
 .card{background:rgba(255,255,255,.88);backdrop-filter:blur(6px);border:.5px solid rgba(255,255,255,.95);border-radius:var(--rl);padding:18px;margin-bottom:12px;}
 .card.warn{border-color:var(--amber-bd);}
@@ -76,39 +75,37 @@ html,body{font-family:-apple-system,'Apple SD Gothic Neo','Noto Sans KR',sans-se
 .dot{width:7px;height:7px;border-radius:50%;background:var(--border2);flex-shrink:0;}
 .dot.on{background:var(--green);}
 .sec-row{display:flex;align-items:center;gap:7px;margin-bottom:8px;}
-.sec-n{font-size:11px;font-weight:600;background:var(--bg2);border:.5px solid var(--border);border-radius:5px;padding:2px 7px;flex-shrink:0;}
-.sec-n.w{background:var(--amber-bg);border-color:var(--amber-bd);color:var(--amber-t);}
-.sec-label{font-size:12px;font-weight:600;color:var(--text2);}
+.sec-label{font-size:13px;font-weight:700;color:var(--brand);}
 .sec-label.w{color:var(--amber-t);}
 .col2{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .col-lbl{font-size:11px;color:var(--text2);margin-bottom:4px;font-weight:600;}
 textarea{width:100%;font-size:13px;font-family:inherit;border:.5px solid var(--border);border-radius:var(--r);padding:8px 10px;background:rgba(247,246,243,.85);color:var(--text);resize:none;min-height:100px;line-height:1.7;overflow:hidden;}
-textarea:focus{outline:none;border-color:var(--border2);background:var(--bg);}
+textarea:focus{outline:none;border-color:var(--orange);background:var(--bg);box-shadow:0 0 0 3px rgba(255,110,0,.14);}
 textarea:disabled{opacity:.6;cursor:not-allowed;}
 textarea.sm{min-height:80px;}
 textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
 .dv{height:.5px;background:var(--border);margin:14px 0;}
 .row-end{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;}
-.btn-p{background:var(--text);color:var(--bg);border:none;border-radius:var(--r);padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+.btn-p{background:var(--brand);color:#fff;border:none;border-radius:var(--r);padding:10px 20px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
 .btn-p:hover{opacity:.85;}
 .btn-s{background:rgba(255,255,255,.7);border:.5px solid var(--border2);border-radius:var(--r);padding:7px 14px;font-size:13px;color:var(--text);cursor:pointer;font-family:inherit;}
 .btn-s:hover{background:rgba(255,255,255,.95);}
 /* 대표님 뷰 */
-.sec-lbl{font-size:11px;font-weight:700;color:var(--text2);letter-spacing:.07em;text-transform:uppercase;margin-bottom:10px;}
+.sec-lbl{font-size:13px;font-weight:700;color:var(--brand);margin-bottom:10px;}
 .sec-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
-.lead-card{background:rgba(255,255,255,.92);border:1.5px solid var(--text);border-radius:var(--rl);padding:20px;margin-bottom:16px;}
-.lead-name{font-size:17px;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
-.lead-badge{font-size:10px;background:var(--text);color:var(--bg);border-radius:4px;padding:2px 7px;font-weight:700;}
+.lead-card{background:rgba(255,255,255,.92);border:1.5px solid var(--brand);border-radius:var(--rl);padding:20px;margin-bottom:16px;}
+.lead-name{font-size:17px;font-weight:700;color:var(--brand);margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+.lead-badge{font-size:11px;background:var(--brand);color:#fff;border-radius:4px;padding:2px 7px;font-weight:700;}
 .lead-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:10px;}
 .lead-lbl{font-size:11px;font-weight:700;color:var(--text2);margin-bottom:4px;}
 .lead-val{font-size:13px;line-height:1.65;white-space:pre-wrap;}
-.team-sec-lbl{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.team-sec-lbl{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;}
 .team-card{background:rgba(247,246,243,.8);border:.5px solid var(--border);border-radius:var(--r);padding:12px 14px;margin-bottom:8px;}
 .team-name{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:8px;}
 .team-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
-.team-lbl{font-size:10px;font-weight:600;color:var(--text3);margin-bottom:2px;}
-.team-val{font-size:11px;line-height:1.55;white-space:pre-wrap;color:var(--text2);}
-.tag-w{display:inline-block;font-size:10px;background:var(--coral-bg);color:var(--coral-t);border-radius:4px;padding:1px 6px;margin-top:3px;}
+.team-lbl{font-size:11px;font-weight:600;color:var(--text2);margin-bottom:2px;}
+.team-val{font-size:12px;line-height:1.6;white-space:pre-wrap;color:var(--text2);}
+.tag-w{display:inline-block;font-size:11px;background:var(--coral-bg);color:var(--coral-t);border-radius:4px;padding:1px 6px;margin-top:3px;}
 .eh{color:var(--text3);font-size:13px;font-style:italic;}
 /* 히스토리 */
 .hw-card{background:rgba(255,255,255,.88);border:.5px solid var(--border);border-radius:var(--rl);padding:14px 18px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;}
@@ -119,7 +116,8 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
 .ver-panel{position:fixed;top:0;right:0;height:100vh;width:300px;background:var(--bg);border-left:.5px solid var(--border);z-index:201;transform:translateX(100%);transition:transform .3s ease;overflow-y:auto;display:flex;flex-direction:column;}
 .ver-panel.open{transform:translateX(0);}
 .ver-hd{padding:18px 18px 14px;border-bottom:.5px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0;}
-.ver-title{font-size:15px;font-weight:700;}
+.ver-title{font-size:15px;font-weight:700;color:var(--brand);}
+button:focus-visible,select:focus-visible{outline:2px solid var(--orange);outline-offset:2px;}
 .ver-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--text3);}
 .ver-body{padding:14px 18px;flex:1;overflow-y:auto;}
 .ver-item{padding:12px 14px;border:.5px solid var(--border);border-radius:var(--r);margin-bottom:8px;}
@@ -154,10 +152,9 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
 <div id="wx-bg"></div>
 <!-- 잠금 화면 -->
 <div id="sc-lock" class="center" style="display:none;">
-  <div class="auth-logo">HR Weekly</div>
   <div class="auth-card">
-    <div class="auth-title">비밀번호 입력</div>
-    <div class="auth-sub">인사팀 위클리 보고 시스템입니다.</div>
+    <div class="auth-title">인사팀 위클리 보고</div>
+    <div class="auth-sub">비밀번호를 입력해 주세요.</div>
     <div class="field-lbl">비밀번호</div>
     <input class="field-inp" type="password" id="lock-pw" placeholder="비밀번호" onkeydown="if(event.key==='Enter')unlock();" autocomplete="current-password"/>
     <div class="auth-err" id="lock-err"></div>
@@ -174,7 +171,7 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
 <div class="ver-overlay" id="ver-overlay" onclick="closeVer()"></div>
 <div class="ver-panel" id="ver-panel">
   <div class="ver-hd">
-    <div class="ver-title">⏱ 저장 기록</div>
+    <div class="ver-title">저장 기록</div>
     <button class="ver-close" onclick="closeVer()">×</button>
   </div>
   <div class="ver-body">
@@ -202,8 +199,8 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
     </div>
     <!-- 액션 버튼 바 -->
     <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;margin-bottom:10px;flex-wrap:wrap;">
-      <button class="btn-action" onclick="openVer()">⏱ 저장 기록</button>
-      <button class="btn-action" onclick="doRefresh()">↻ 새로고침</button>
+      <button class="btn-action" onclick="openVer()">저장 기록</button>
+      <button class="btn-action" onclick="doRefresh()">새로고침</button>
       <button class="btn-save" id="save-btn" onclick="doSave().catch(()=>{})">저장</button>
       <button class="btn-action" onclick="doLock()">잠금</button>
     </div>
@@ -229,7 +226,6 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
     <div id="pg-input">
       <div class="card warn">
         <div class="sec-row" style="margin-bottom:8px;">
-          <span class="sec-n w">★</span>
           <span class="sec-label w">대표님 지시 / 요청사항</span>
         </div>
         <textarea class="ceo-ta" id="ceo-in" placeholder="이번 주 위클리에서 받은 지시·요청사항..." oninput="dirty()"></textarea>
@@ -237,7 +233,7 @@ textarea.ceo-ta{min-height:80px;border-color:var(--amber-bd);}
       <div id="mc"></div>
       <div class="row-end">
         <button class="btn-s" onclick="doSave().catch(()=>{})">저장</button>
-        <button class="btn-p" onclick="doSave().then(()=>sw('ceo')).catch(()=>{})">저장하고 대표님 뷰 →</button>
+        <button class="btn-p" onclick="doSave().then(()=>sw('ceo')).catch(()=>{})">저장하고 대표님 뷰 열기</button>
       </div>
     </div>
     <!-- 대표님 뷰 -->
@@ -294,8 +290,8 @@ const CATS = [{id:'rec',num:'1',name:'채용'},{id:'eval',num:'2',name:'평가·
 const MEMBERS = ['류효인','허원희','김명진'];
 const LEAD    = '류효인';
 const MAX_H   = 10;
-const AV_BG   = ['#E6F1FB','#EAF3DE','#FAEEDA','#FAECE7'];
-const AV_FG   = ['#185FA5','#3B6D11','#854F0B','#993C1D'];
+const AV_BG   = ['#FFF0E3','#EAF3DE','#FAEEDA','#FAECE7'];
+const AV_FG   = ['#8A3B00','#3B6D11','#854F0B','#993C1D'];
 // ── 상태
 let ms=[], ceo='', curKey='', allWeeks=[], isRO=false, isDirty=false, loadedAt=null;
 // msBaseline/ceoBaseline: 마지막으로 서버와 동기화된(불러왔거나 저장에 반영된) 값.
@@ -398,7 +394,7 @@ async function unlock(){
     if(d&&d.hash){ const h=await sha256(pw); ok=(h===d.hash); }
   }catch(e){ console.log('unlock 오류:',e); }
   if(ok){ await loadAndShow(); }
-  else{ err.textContent='비밀번호가 올바르지 않습니다.'; document.getElementById('lock-pw').value=''; document.getElementById('lock-pw').focus(); }
+  else{ err.textContent='비밀번호가 맞지 않아요. 다시 입력해 주세요.'; document.getElementById('lock-pw').value=''; document.getElementById('lock-pw').focus(); }
   btn.disabled=false; btn.textContent='입장하기';
 }
 function doLock(){
@@ -526,7 +522,7 @@ async function doSave(){
     changed.forEach(({idx,field})=>{ if(!msBaseline[idx]) msBaseline[idx]={}; msBaseline[idx][field]=ms[idx][field]; });
     if(ceoChanged) ceoBaseline=ceo;
     loadedAt=now; isDirty=false;
-    btn.textContent='저장 완료 ✓'; setTimeout(()=>{ btn.textContent='저장'; },1800);
+    btn.textContent='저장됨'; setTimeout(()=>{ btn.textContent='저장'; },1800);
   }catch(e){
     console.log('저장 오류:',e);
     btn.textContent='저장 실패'; setTimeout(()=>{ btn.textContent='저장'; },2000);
@@ -632,7 +628,7 @@ function render(){
     </div>`;
     CATS.forEach((cat,ci)=>{
       h+=`<div style="margin-bottom:12px;">
-        <div class="sec-row"><span class="sec-n">${cat.num}</span><span class="sec-label">${cat.name}</span></div>
+        <div class="sec-row"><span class="sec-label">${cat.name}</span></div>
         <div class="col2">
           <div><div class="col-lbl">한 일</div><textarea id="ta_t_${cat.id}_${m.id}" oninput="dirty();updDot(${m.id})" ${isRO?'disabled':''}>${esc(m['t_'+cat.id])}</textarea></div>
           <div><div class="col-lbl">할 일</div><textarea id="ta_n_${cat.id}_${m.id}" oninput="dirty();updDot(${m.id})" ${isRO?'disabled':''}>${esc(m['n_'+cat.id])}</textarea></div>
@@ -640,7 +636,7 @@ function render(){
       </div>${ci<CATS.length-1?'<div class="dv"></div>':''}`;
     });
     h+=`<div class="dv"></div>
-      <div class="sec-row"><span class="sec-n w">!</span><span class="sec-label w">논의사항</span></div>
+      <div class="sec-row"><span class="sec-label w">논의사항</span></div>
       <textarea class="sm" id="ta_notes_${m.id}" oninput="dirty();updDot(${m.id})" ${isRO?'disabled':''}>${esc(m.notes)}</textarea>`;
     div.innerHTML=h; c.appendChild(div);
   });
@@ -674,7 +670,7 @@ function rCeo(){
     CATS.forEach(cat=>{
       const tw=lead['t_'+cat.id],nw=lead['n_'+cat.id]; if(!tw&&!nw)return;
       h+=`<div style="margin-bottom:14px;">
-        <div style="display:flex;align-items:center;gap:5px;margin-bottom:7px;"><span class="sec-n">${cat.num}</span><span class="sec-label">${cat.name}</span></div>
+        <div style="display:flex;align-items:center;gap:5px;margin-bottom:7px;"><span class="sec-label">${cat.name}</span></div>
         <div class="lead-grid">
           <div><div class="lead-lbl">한 일</div><div class="lead-val">${esc(tw||'—')}</div></div>
           <div><div class="lead-lbl">할 일</div><div class="lead-val">${esc(nw||'—')}</div></div>
@@ -696,7 +692,7 @@ function rCeo(){
     CATS.forEach(cat=>{
       const tv=m['t_'+cat.id],nv=m['n_'+cat.id]; if(!tv&&!nv)return;
       h+=`<div style="margin-bottom:8px;">
-        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;"><span class="sec-n" style="font-size:10px;padding:1px 5px;">${cat.num}</span><span style="font-size:10px;font-weight:600;color:var(--text3);">${cat.name}</span></div>
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px;"><span style="font-size:11px;font-weight:700;color:var(--brand);">${cat.name}</span></div>
         <div class="team-grid">
           <div><div class="team-lbl">한 일</div><div class="team-val">${esc(tv||'—')}</div></div>
           <div><div class="team-lbl">할 일</div><div class="team-val">${esc(nv||'—')}</div></div>
@@ -742,12 +738,12 @@ async function loadVerList(){
       const lbl=dt.toLocaleDateString('ko-KR',{month:'long',day:'numeric'})+' '+dt.toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'});
       const ago=timeAgo(dt);
       const item=document.createElement('div'); item.className='ver-item';
-      item.innerHTML=`<div class="ver-time">${i===0?'🔵 최신 · ':''} ${lbl}</div>
+      item.innerHTML=`<div class="ver-time">${i===0?'최신 · ':''}${lbl}</div>
         <div class="ver-ago">${ago}</div>
         ${i>0?`<button class="ver-btn" onclick="restoreVer(${i})">이 버전으로 복원</button>`:'<div style="font-size:11px;color:var(--text3);">현재 저장된 버전</div>'}`;
       list.appendChild(item);
     });
-  }catch{ list.innerHTML='<div class="eh">오류가 발생했어요.</div>'; }
+  }catch{ list.innerHTML='<div class="eh">불러오지 못했어요. 닫고 다시 열어 주세요.</div>'; }
 }
 async function restoreVer(idx){
   if(!confirm('이 버전으로 복원할까요?'))return;
@@ -781,7 +777,7 @@ function cpAll(btn){
     if(m.notes) t+=`▶ 논의사항: ${m.notes}\n`;
     t+='\n';
   });
-  navigator.clipboard.writeText(t).then(()=>{ const o=btn.textContent; btn.textContent='복사됨!'; setTimeout(()=>btn.textContent=o,1500); });
+  navigator.clipboard.writeText(t).then(()=>{ const o=btn.textContent; btn.textContent='복사됨'; setTimeout(()=>btn.textContent=o,1500); });
 }
 // ── 설정 (비밀번호 변경)
 async function changePw(){
@@ -794,8 +790,8 @@ async function changePw(){
     const h=await sha256(p1);
     await dbSet(dbAuth(),{hash:h});
     msg.style.color='var(--green)';
-    msg.textContent='변경 완료! 새 비밀번호를 팀원들에게 알려주세요.';
-  }catch{ msg.style.color='var(--red)'; msg.textContent='오류가 발생했습니다.'; }
+    msg.textContent='변경됨. 새 비밀번호를 팀원들에게 알려주세요.';
+  }catch{ msg.style.color='var(--red)'; msg.textContent='변경하지 못했어요. 잠시 뒤 다시 시도해 주세요.'; }
   document.getElementById('npw1').value=''; document.getElementById('npw2').value='';
 }
 // ── 날씨
